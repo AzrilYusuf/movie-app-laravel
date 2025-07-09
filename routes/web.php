@@ -1,15 +1,16 @@
 <?php
 
+use App\Http\Controllers\FilmController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-});
+Route::get('/', [FilmController::class, 'index']);
 
-Route::get('/add', function () {
-    return view('add');
-});
+Route::get('/add', [FilmController::class, 'create']); // Show the form for creating a new film
 
-Route::get('/edit', function () {
-    return view('edit');
-});
+Route::post('/store', [FilmController::class, 'store']); // Store a newly created film
+
+Route::get('/edit/{id}', [FilmController::class, 'edit']); // Show the form for editing a film
+
+Route::put('/update/{id}', [FilmController::class, 'update']); // Update a film
+
+Route::delete('/delete/{id}', [FilmController::class, 'destroy']); // Delete a film

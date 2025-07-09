@@ -62,7 +62,15 @@
                 </div>
                 <div class="mb-3">
                     <label for="genre" class="form-label">Genre</label>
-                    <input type="text" class="form-control" id="genre" name="genre" required>
+                    <select class="form-select" id="genre" name="genre" required>
+                        <option value="" disabled selected>Select Genre</option>
+                        <option value="Action">Action</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Horror">Horror</option> 
+                        <option value="Romance">Romance</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Thriller">Thriller</option>
+                    </select>
                 </div>
                 <div class="mb-3">
                     <label for="poster" class="form-label">Poster <span class="text-danger">*JPG</span></label>

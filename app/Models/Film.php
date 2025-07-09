@@ -15,6 +15,7 @@ class Film extends Model
         'director',
         'release_year',
         'genre',
+        'poster',
     ];
     public $timestamps = false;
 }

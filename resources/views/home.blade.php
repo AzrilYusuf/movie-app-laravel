@@ -45,14 +45,16 @@
     <!-- Film Cards -->
     <div class="container text-center mt-5">
         <div class="row">
+            @foreach ($films as $film)
             <div class="col-md-2 card m-3">
-                <img src="..." class="card-img-top" alt="...">
+                <img src="{{ asset('posters/' . $film->poster) }}" class="card-img-top" alt="{{ $film->title }}"
+                    style="height: 15rem; object-fit: cover;">
                 <div class="card-body">
-                    <h2>Title</h2>
+                    <h2>{{ $film->title }}</h2>
                     <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Director: ...</li>
-                        <li class="list-group-item">Release Year: ...</li>
-                        <li class="list-group-item">Genre: ...</li>
+                        <li class="list-group-item">Director: {{ $film->director }}</li>
+                        <li class="list-group-item">Release Year: {{ $film->release_year }}</li>
+                        <li class="list-group-item">Genre: {{ $film->genre }}</li>
                     </ul>
                     <div class="d-flex justify-content-center align-items-center">
                         <a href="/edit" class="btn btn-primary d-flex justify-center align-items-center me-1" style="width: min-content;">
@@ -70,6 +72,7 @@
                     </div>
                 </div>
             </div>
+            @endforeach
         </div>
     </div>
 
