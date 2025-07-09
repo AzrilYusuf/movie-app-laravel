@@ -46,9 +46,9 @@
     <h1>Edit Film</h1>
     <div class="container d-flex justify-content-center align-items-center mt-5">
         <div class="card p-3" style="width: 25rem;">
-            <form action="/update" method="POST">
+            <form action="{{ url('/update/' . $film->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                <input type="hidden" name="id" value="{{ $film->id }}">
+                @method('PUT')
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
                     <input type="text" class="form-control" id="title" name="title" value="{{ $film->title }}" required>
@@ -74,7 +74,7 @@
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="poster" class="form-label">Poster <span class="text-danger">*jpg / png</span></label>
+                    <label for="poster" class="form-label">Poster <span class="text-danger">*jpg / png (Max: 2MB)</span></label>
                     <input type="file" class="form-control" id="poster" name="poster">
 
                     <!-- Show the current poster image -->

@@ -59,14 +59,6 @@ class FilmController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    // public function show(Film $film)
-    // {
-
-    // }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit($id)
@@ -81,9 +73,38 @@ class FilmController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Film $film)
+    public function update(Request $request, $id)
     {
-        //
+        // Validate and update the film data
+        $validated = $request->validate([
+            'title' => 'required|string|max:50',
+            'director' => 'string|max:50',
+            'release_year' => 'integer|between:1900,' . date('Y'),
+            'genre' => 'required|in:Action,Adventure,Horror,Romance,Sci-Fi,Thriller',
+            'poster' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+        
+        $film = Film::findOrFail($id);
+        // Handle the poster upload if a new file is provided
+        if ($request->hasFile('poster')) {
+            // Delete old poster if it exists
+            if ($film->poster && file_exists(public_path('posters/' . $film->poster))) {
+                unlink(public_path('posters/' . $film->poster));
+            }
+
+            $filename = time() . '_' . $request->file('poster')->getClientOriginalName();
+            $request->file('poster')->move(public_path('posters'), $filename);
+            $validated['poster'] = $filename;
+        } else {
+            // If no new poster is uploaded, keep the existing one
+            $validated['poster'] = $film->poster;
+        }
+
+        // Update the film in the database
+        $film->update($validated);
+
+        // Redirect to the home page with a success message
+        return redirect('/')->with('success', 'Film updated successfully!');
     }
 
     /**

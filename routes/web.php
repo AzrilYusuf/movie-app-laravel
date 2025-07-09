@@ -11,6 +11,6 @@ Route::post('/store', [FilmController::class, 'store']); // Store a newly create
 
 Route::get('/edit/{id}', [FilmController::class, 'edit']); // Show the form for editing a film
 
-Route::put('/update', [FilmController::class, 'update']); // Update a film
+Route::put('/update/{id}', [FilmController::class, 'update']); // Update a film
 
 Route::delete('/delete/{id}', [FilmController::class, 'destroy']); // Delete a film
