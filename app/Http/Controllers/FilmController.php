@@ -69,9 +69,13 @@ class FilmController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Film $film)
+    public function edit($id)
     {
-        //
+        // Find the film by ID
+        $film = Film::findOrFail($id);
+
+        // Show the form for editing the specified film
+        return view('edit', compact('film'));
     }
 
     /**

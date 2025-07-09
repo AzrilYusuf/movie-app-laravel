@@ -48,33 +48,50 @@
         <div class="card p-3" style="width: 25rem;">
             <form action="/update" method="POST">
                 @csrf
+                <input type="hidden" name="id" value="{{ $film->id }}">
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
-                    <input type="text" class="form-control" id="title" name="title" required>
+                    <input type="text" class="form-control" id="title" name="title" value="{{ $film->title }}" required>
                 </div>
                 <div class="mb-3">
                     <label for="director" class="form-label">Director</label>
-                    <input type="text" class="form-control" id="director" name="director" required>
+                    <input type="text" class="form-control" id="director" name="director" value="{{ $film->director }}" required>
                 </div>
                 <div class="mb-3">
                     <label for="release_year" class="form-label">Release Year</label>
-                    <input type="number" class="form-control" id="release_year" name="release_year" required>
+                    <input type="number" class="form-control" id="release_year" name="release_year" value="{{ $film->release_year }}" required>
                 </div>
                 <div class="mb-3">
                     <label for="genre" class="form-label">Genre</label>
-                    <input type="text" class="form-control" id="genre" name="genre" required>
+                    <select class="form-select" id="genre" name="genre" required>
+                        <option value="" disabled selected>Select Genre</option>
+                        <option value="Action" {{ $film->genre == 'Action' ? 'selected' : ''}}>Action</option>
+                        <option value="Adventure" {{ $film->genre == 'Adventure' ? 'selected' : ''}}>Adventure</option>
+                        <option value="Sci-Fi" {{ $film->genre == 'Sci-Fi' ? 'selected' : ''}}>Sci-Fi</option>
+                        <option value="Romance" {{ $film->genre == 'Romance' ? 'selected' : ''}}>Romance</option>
+                        <option value="Horror" {{ $film->genre == 'Horror' ? 'selected' : ''}}>Horror</option>
+                        <option value="Thriller" {{ $film->genre == 'Thriller' ? 'selected' : ''}}>Thriller</option>
+                    </select>
                 </div>
                 <div class="mb-3">
-                    <label for="poster" class="form-label">Poster <span class="text-danger">*JPG</span></label>
-                    <input type="file" class="form-control" id="poster" name="poster" required>
+                    <label for="poster" class="form-label">Poster <span class="text-danger">*jpg / png</span></label>
+                    <input type="file" class="form-control" id="poster" name="poster">
+
+                    <!-- Show the current poster image -->
+                    @if($film->poster)
+                    <div class="mt-2">
+                        <p class="mb-1">Current Poster:</p>
+                        <img src="{{ asset('posters/' . $film->poster) }}" alt="Current Poster" width="150">
+                    </div>
+                    @endif
                 </div>
-                <button type="submit" class="btn btn-primary">Update Film</button>
+                <button type="submit" class="btn btn-primary col-12">Update</button>
             </form>
         </div>
     </div>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
         crossorigin="anonymous">
     </script>

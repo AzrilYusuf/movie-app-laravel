@@ -73,10 +73,10 @@
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="poster" class="form-label">Poster <span class="text-danger">*JPG</span></label>
+                    <label for="poster" class="form-label">Poster <span class="text-danger">*jpg / png</span></label>
                     <input type="file" class="form-control" id="poster" name="poster" required>
                 </div>
-                <button type="submit" class="btn btn-primary">Update Film</button>
+                <button type="submit" class="btn btn-primary col-12">Save</button>
             </form>
         </div>
     </div>
