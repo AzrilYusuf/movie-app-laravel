@@ -16,17 +16,17 @@
 
 <body class="bg-dark text-light">
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #343a40;">
         <div class="container-fluid">
-            <a class="navbar-brand ms-5" href="/">Movie App</a>
+            <a class="navbar-brand text-primary ms-5" href="/">Movie App</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                 aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="collapse navbar-collapse ms-3" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
+                    <li class="nav-item me-3">
                         <a class="nav-link active" aria-current="page" href="/">Home</a>
                     </li>
                     <li class="nav-item">
@@ -38,13 +38,20 @@
                             Add Film</a>
                     </li>
                 </ul>
+                <p class="nav-item d-flex align-items-center me-5" style="margin: 0; cursor: default;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-bounding-box me-1" viewBox="0 0 16 16">
+                        <path d="M1.5 1a.5.5 0 0 0-.5.5v3a.5.5 0 0 1-1 0v-3A1.5 1.5 0 0 1 1.5 0h3a.5.5 0 0 1 0 1zM11 .5a.5.5 0 0 1 .5-.5h3A1.5 1.5 0 0 1 16 1.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 1-.5-.5M.5 11a.5.5 0 0 1 .5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 1 0 1h-3A1.5 1.5 0 0 1 0 14.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a.5.5 0 0 1 0-1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 1 .5-.5" />
+                        <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                    </svg>
+                    Admin
+                </p>
             </div>
         </div>
     </nav>
 
     <!-- Add Film Form -->
-    <h1>Add Film</h1>
-    <div class="container d-flex justify-content-center align-items-center mt-5">
+    <h1 class="text-center text-primary" style="margin: 1rem 0;">Add Film</h1>
+    <div class="container d-flex justify-content-center align-items-center mt-3">
         <div class="card p-3" style="width: 25rem;">
             <form action="/store" method="POST" enctype="multipart/form-data">
                 @csrf
@@ -66,7 +73,7 @@
                         <option value="" disabled selected>Select Genre</option>
                         <option value="Action">Action</option>
                         <option value="Adventure">Adventure</option>
-                        <option value="Horror">Horror</option> 
+                        <option value="Horror">Horror</option>
                         <option value="Romance">Romance</option>
                         <option value="Sci-Fi">Sci-Fi</option>
                         <option value="Thriller">Thriller</option>
@@ -82,7 +89,7 @@
     </div>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
         crossorigin="anonymous">
     </script>

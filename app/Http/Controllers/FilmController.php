@@ -110,8 +110,20 @@ class FilmController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Film $film)
+    public function destroy($id)
     {
-        //
+        // Find the film by ID
+        $film = Film::findOrFail($id);
+
+        // Delete the film's poster if it exists
+        if ($film->poster && file_exists(public_path('posters/' . $film->poster))) {
+            unlink(public_path('posters/' . $film->poster));
+        }
+
+        // Delete the film from the database
+        $film->delete();
+
+        // Redirect to the home page with a success message
+        return redirect('/')->with('success', 'Film deleted successfully!');
     }
 }

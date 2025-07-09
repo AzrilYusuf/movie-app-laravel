@@ -13,4 +13,4 @@ Route::get('/edit/{id}', [FilmController::class, 'edit']); // Show the form for 
 
 Route::put('/update/{id}', [FilmController::class, 'update']); // Update a film
 
-Route::delete('/delete/{id}', [FilmController::class, 'destroy']); // Delete a film
+Route::get('/film/delete/{id}', [FilmController::class, 'destroy']); // Delete a film
