@@ -52,24 +52,24 @@
     <!-- Add Film Form -->
     <h1 class="text-center text-primary" style="margin: 1rem 0;">Add Film</h1>
     <div class="container d-flex justify-content-center align-items-center mt-3">
-        <div class="card p-3" style="width: 25rem;">
+        <div class="card p-3 text-light" style="width: 25rem; background-color: #343a40;">
             <form action="/store" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
-                    <input type="text" class="form-control" id="title" name="title" required>
+                    <input type="text" class="form-control bg-dark text-light" id="title" name="title" required>
                 </div>
                 <div class="mb-3">
                     <label for="director" class="form-label">Director</label>
-                    <input type="text" class="form-control" id="director" name="director" required>
+                    <input type="text" class="form-control bg-dark text-light" id="director" name="director" required>
                 </div>
                 <div class="mb-3">
                     <label for="release_year" class="form-label">Release Year</label>
-                    <input type="number" class="form-control" id="release_year" name="release_year" required>
+                    <input type="number" class="form-control bg-dark text-light" id="release_year" name="release_year" required>
                 </div>
                 <div class="mb-3">
                     <label for="genre" class="form-label">Genre</label>
-                    <select class="form-select" id="genre" name="genre" required>
+                    <select class="form-select bg-dark text-light" id="genre" name="genre" required>
                         <option value="" disabled selected>Select Genre</option>
                         <option value="Action">Action</option>
                         <option value="Adventure">Adventure</option>
@@ -81,7 +81,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="poster" class="form-label">Poster <span class="text-danger">*jpg / png (Max: 2MB)</span></label>
-                    <input type="file" class="form-control" id="poster" name="poster" required>
+                    <input type="file" class="form-control bg-dark text-light" id="poster" name="poster" required>
                 </div>
                 <button type="submit" class="btn btn-primary col-12">Save</button>
             </form>
